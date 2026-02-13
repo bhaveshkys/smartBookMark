@@ -3,11 +3,18 @@
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
+import type { Folder } from '@/lib/types'
 
-export default function AddBookmark() {
+interface AddBookmarkProps {
+  folders: Folder[]
+  currentFolderId?: string | null
+}
+
+export default function AddBookmark({ folders, currentFolderId }: AddBookmarkProps) {
   const router = useRouter()
   const [title, setTitle] = useState('')
   const [url, setUrl] = useState('')
+  const [folderId, setFolderId] = useState<string | null>(currentFolderId || null)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
   const supabase = createClient()
@@ -48,6 +55,7 @@ export default function AddBookmark() {
             user_id: user.id,
             title: title.trim(),
             url: url.trim(),
+            folder_id: folderId,
           },
         ])
 
@@ -56,6 +64,7 @@ export default function AddBookmark() {
       // Clear form on success
       setTitle('')
       setUrl('')
+      setFolderId(currentFolderId || null)
       
       // Refresh the page data to show new bookmark immediately
       router.refresh()
@@ -108,6 +117,29 @@ export default function AddBookmark() {
             className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
             disabled={isLoading}
           />
+        </div>
+
+        <div>
+          <label
+            htmlFor="folder"
+            className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+          >
+            Folder (Optional)
+          </label>
+          <select
+            id="folder"
+            value={folderId || ''}
+            onChange={(e) => setFolderId(e.target.value || null)}
+            className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+            disabled={isLoading}
+          >
+            <option value="">No folder</option>
+            {folders.map((folder) => (
+              <option key={folder.id} value={folder.id}>
+                {folder.name}
+              </option>
+            ))}
+          </select>
         </div>
 
         {error && (

@@ -12,37 +12,28 @@ export default async function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-gray-900 to-gray-800 flex items-center justify-center p-4">
-      <div className="max-w-md w-full text-center space-y-8">
-        <div>
-          <h1 className="text-5xl font-bold text-white mb-4">
-            📚 Smart Bookmarks
-          </h1>
-          <p className="text-gray-400 text-lg">
-            Your personal bookmark manager with real-time sync
+    <main className="min-h-screen bg-[url('/HistoryOfBookmarks_featuredimageNoText.webp')] from-gray-900 to-gray-800 flex flex-col items-center justify-center p-4">
+      <div className='text-4xl font-semibold mb-8 '>SmartBOOKMARK</div>
+      <div className="max-w-screen w-full flex items-center justify-between gap-40">
+        <div className="flex-1 text-left bg-gray-600 rounded-lg p-4">
+          <p className="text-xl font-bold text-black mb-4">
+            Bookmarks have been around since the days of handwritten codices  little ribbons tucked between pages to mark something worth returning to.
           </p>
+          <p className="text-xl font-bold text-black mb-4">
+          Fast forward to today: our books are browsers, our pages are URLs, and our ribbons have gone digital.
+          </p>
+          <p className="text-xl font-bold text-black mb-4">
+          No more scribbling long links on scraps of paper.
+          No more “I’ll remember this site” (you won’t).
+          </p>
+          
         </div>
 
-        <div className="bg-gray-800 rounded-lg p-8 shadow-xl border border-gray-700">
-          <div className="space-y-4">
-            <div className="flex items-center justify-center space-x-2 text-gray-300">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-              <span>Save bookmarks instantly</span>
-            </div>
-            <div className="flex items-center justify-center space-x-2 text-gray-300">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-              <span>Real-time sync across devices</span>
-            </div>
-            <div className="flex items-center justify-center space-x-2 text-gray-300">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-              <span>Private and secure</span>
-            </div>
+        <div className="flex-1 bg-gray-800 rounded-lg p-8 shadow-xl border border-gray-700">
+          <div className='flex items-center justify-between flex-col'>
+            <div className='text-xl font-bold text-white'>let’s be honest — no one wants to write
+<div className='text-blue-600'>https://very-long-and-confusing-url.com/article?id=48393</div>
+on a sticky note.</div>
           </div>
 
           <div className="mt-8">
@@ -52,12 +43,11 @@ export default async function Home() {
             >
               Get Started
             </Link>
+            <p className="text-gray-500 text-sm mt-4">
+              Sign in with Google to start managing your bookmarks
+            </p>
           </div>
         </div>
-
-        <p className="text-gray-500 text-sm">
-          Sign in with Google to start managing your bookmarks
-        </p>
       </div>
     </main>
   );

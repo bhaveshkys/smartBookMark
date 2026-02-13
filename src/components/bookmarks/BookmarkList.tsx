@@ -17,49 +17,17 @@ export default function BookmarkList({
   const [bookmarks, setBookmarks] = useState<Bookmark[]>(initialBookmarks)
   const supabase = createClient()
 
+  const handleLocalDelete = (bookmarkId: string) => {
+    // Immediately update local state
+    setBookmarks((current) =>
+      current.filter((bookmark) => bookmark.id !== bookmarkId)
+    )
+  }
+
   useEffect(() => {
-    // Set initial bookmarks
+    // Set initial bookmarks when they change
     setBookmarks(initialBookmarks)
-
-    // Subscribe to real-time changes
-    const channel = supabase
-      .channel('bookmarks-changes')
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'bookmarks',
-          filter: `user_id=eq.${userId}`,
-        },
-        (payload) => {
-          console.log('Real-time event:', payload.eventType, payload)
-          
-          if (payload.eventType === 'INSERT') {
-            setBookmarks((current) => [payload.new as Bookmark, ...current])
-          } else if (payload.eventType === 'DELETE') {
-            setBookmarks((current) =>
-              current.filter((bookmark) => bookmark.id !== payload.old.id)
-            )
-          } else if (payload.eventType === 'UPDATE') {
-            setBookmarks((current) =>
-              current.map((bookmark) =>
-                bookmark.id === payload.new.id
-                  ? (payload.new as Bookmark)
-                  : bookmark
-              )
-            )
-          }
-        }
-      )
-      .subscribe((status) => {
-        console.log('Subscription status:', status)
-      })
-
-    return () => {
-      supabase.removeChannel(channel)
-    }
-  }, [initialBookmarks, userId, supabase])
+  }, [initialBookmarks])
 
   if (bookmarks.length === 0) {
     return (
@@ -100,7 +68,7 @@ export default function BookmarkList({
 
       <div className="space-y-4">
         {bookmarks.map((bookmark) => (
-          <BookmarkItem key={bookmark.id} bookmark={bookmark} />
+          <BookmarkItem key={bookmark.id} bookmark={bookmark} onDelete={handleLocalDelete} />
         ))}
       </div>
     </div>
