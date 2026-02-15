@@ -1,133 +1,21 @@
-# 🔖 Smart Bookmark App
+# BookMark Manager Website
+# I made this project for an Assignment for the company Astrabit Technologies
 
-A modern, real-time bookmark manager built with Next.js 16, Supabase, and Tailwind CSS. Save and organize your favorite links with instant synchronization across all your devices.
+## TECHSTACK
 
-![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
-![Supabase](https://img.shields.io/badge/Supabase-Auth%20%7C%20DB%20%7C%20Realtime-green?logo=supabase)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-blue?logo=tailwindcss)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+This website uses:
+1. Nextjs
+2. Supabase
+3. Tailwind 
 
-## ✨ Features
+## What this Website does
 
-- 🔐 **Google OAuth Authentication** - Secure sign-in with Google (no passwords)
-- 📑 **Bookmark Management** - Add, view, and delete bookmarks with URL and title
-- 🔒 **Private & Secure** - Your bookmarks are private with Row Level Security
-- ⚡ **Real-time Sync** - Changes appear instantly across all open tabs and devices
-- 🎨 **Modern UI** - Clean, responsive design with dark mode support
-- 🚀 **Fast & Lightweight** - Optimized performance with Next.js App Router
+This Website is a bookmark crud operations app where we can add new bookmarks and the booksmarks sync to the cloud so user can open this app in whatever device they wish and can access their bookmarks.
 
-## 🚀 Quick Start
+This Website also incorporates the use of folders which can be also nested for better bookmark organization.
 
-### Prerequisites
+## Problems Faced and what I learned by overcoming them 
 
-- Node.js 18+
-- A Supabase account
-- Google Cloud Console project (for OAuth)
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <your-repo-url>
-   cd smart-bookmark-app
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Set up Supabase**
-   - Create a new project at [Supabase](https://app.supabase.com)
-   - Run the SQL in `supabase-schema.sql` in your Supabase SQL Editor
-   - Enable Google OAuth provider in Authentication settings
-
-4. **Configure environment variables**
-   ```bash
-   # Update .env.local with your Supabase credentials
-   NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-   ```
-
-5. **Run the development server**
-   ```bash
-   npm run dev
-   ```
-
-6. Open [http://localhost:3000](http://localhost:3000) in your browser
-
-📖 **For detailed setup instructions, see [SETUP.md](SETUP.md)**
-
-## 🏗️ Tech Stack
-
-- **Framework**: Next.js 16 (App Router)
-- **Authentication**: Supabase Auth (Google OAuth)
-- **Database**: Supabase PostgreSQL with Row Level Security
-- **Real-time**: Supabase Realtime subscriptions
-- **Styling**: Tailwind CSS v4
-- **Language**: TypeScript
-- **Deployment**: Vercel
-
-## 📁 Project Structure
-
-```
-src/
-├── app/
-│   ├── auth/callback/     # OAuth callback handler
-│   ├── bookmarks/         # Main bookmarks page
-│   └── login/             # Login page
-├── components/
-│   ├── auth/              # Auth components
-│   └── bookmarks/         # Bookmark components
-├── lib/
-│   ├── supabase/          # Supabase clients
-│   └── types.ts           # TypeScript types
-└── middleware.ts          # Auth middleware
-```
-
-## 🔒 Security
-
-- **Row Level Security (RLS)**: Database-level access control
-- **OAuth 2.0**: Secure authentication via Google
-- **Server-side Auth**: Protected routes with middleware
-- **No password storage**: Leverages Google's authentication
-
-## 🚢 Deployment
-
-Deploy to Vercel with one click:
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
-
-Or use the Vercel CLI:
-```bash
-npm i -g vercel
-vercel
-```
-
-Don't forget to:
-1. Add environment variables in Vercel dashboard
-2. Update OAuth redirect URLs in Google Cloud Console
-3. Update Site URL in Supabase dashboard
-
-## 🧪 Testing Real-time Sync
-
-1. Open the app in two browser tabs
-2. Sign in with your Google account
-3. Add a bookmark in one tab
-4. Watch it appear instantly in the other tab ✨
-
-## 📝 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome!
-
-## 💬 Support
-
-If you have any questions or need help, please open an issue.
-
----
-
-Made with ❤️ using Next.js and Supabase
+1. I always have used firebase for googleauth so i had to lookup how to use supabase for authentication .Now  i know how to connect any third party provider for auth by creatig oauth client 
+2. Had the issue  of bookmarks syncing in realtime across multiple instances of the website so i  had to look up how to enable realtime . Now i know we have to add pub supabase_realtime to the tables .
+3. i asked ai for a landing page and it created the most generic landing page ever so i designed my own . some will say that it is very old school and not appealing , but i wanted something different and wanted to add the history of how bookmarks came to be what it is now .
